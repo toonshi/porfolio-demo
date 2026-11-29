@@ -1,8 +1,31 @@
-# Source photo (optimized version lives in assets/)
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files
+.env*
+
+# typescript
+next-env.d.ts
+
+# source photo (optimized version lives in public/)
 /mike.jpg
 
-# Node / React (incoming migration)
-node_modules/
-dist/
-.DS_Store
-*.local
+# typescript incremental build
+*.tsbuildinfo
+
+# impeccable review screenshots (local evidence, regenerated per review)
+/.impeccable/review/

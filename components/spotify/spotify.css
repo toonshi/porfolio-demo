@@ -1,0 +1,119 @@
+/*
+  Spotify pill. Geometry lives here as custom properties so the collapsed pill,
+  the expanded panel and the cover art stay concentric:
+  pill radius = art radius + panel padding.
+*/
+.spotify-pill {
+  --pill-h: 2.75rem;
+  --pill-r: calc(var(--pill-h) / 2);
+  /* Spotify asks for 8px corners on artwork at large sizes; 8 + 14 = 22 = pill radius. */
+  --art-r: 8px;
+  --pill-pad: calc(var(--pill-r) - var(--art-r));
+  --pill-w: min(20rem, 100%);
+  --pill-w-open: min(24rem, calc(100vw - 2rem));
+}
+
+/*
+  The card is a plain popover under the pill: it grows from the pill's centre
+  (Base UI's --transform-origin) with a small scale and fade. Exits are shorter
+  and softer than enters. Transitions, not keyframes, so a hover that changes
+  its mind mid-way just reverses.
+*/
+.spotify-card {
+  --glass-tint: #191414; /* Spotify: background from the artwork colour, else #191414. */
+  max-width: calc(100vw - 2rem);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    scale var(--dur-mid) var(--ease-out),
+    translate var(--dur-mid) var(--ease-out);
+}
+.spotify-card-tinted {
+  --glass-tint: color-mix(in oklab, var(--pill-cover) 42%, #191414);
+}
+.spotify-card[data-starting-style] {
+  opacity: 0;
+  scale: 0.96;
+  translate: 0 -4px;
+}
+.spotify-card[data-ending-style] {
+  opacity: 0;
+  scale: 0.98;
+  translate: 0 -2px;
+  transition-duration: var(--dur-fast);
+}
+
+.spotify-art {
+  border-radius: var(--art-r);
+}
+
+/* Ticker: two copies, translated by one copy's width, loop seamlessly. */
+.spotify-ticker[data-moving] {
+  mask-image: linear-gradient(90deg, transparent, #000 0.625rem, #000 calc(100% - 1.25rem), transparent);
+}
+.spotify-ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: spotify-ticker var(--ticker-dur, 12s) linear 1.2s infinite;
+}
+.spotify-ticker[data-paused] .spotify-ticker-track {
+  animation-play-state: paused;
+}
+@keyframes spotify-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Live indicator: a steady dot (the static cue) with a soft ring. */
+.spotify-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  animation: spotify-live 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes spotify-live {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.spotify-skeleton {
+  animation: spotify-skeleton 1.6s ease-in-out infinite alternate;
+}
+@keyframes spotify-skeleton {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Anything that moves on its own stops for reduced motion or the motion pause. */
+@media (prefers-reduced-motion: reduce) {
+  .spotify-ticker-track,
+  .spotify-skeleton {
+    animation: none;
+  }
+  .spotify-live::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+html[data-motion="paused"] .spotify-ticker-track,
+html[data-motion="paused"] .spotify-skeleton {
+  animation: none;
+}
+html[data-motion="paused"] .spotify-live::after {
+  animation: none;
+  opacity: 0;
+}

@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T17:36:48+00:00",
+  "title": "Design System: Mike Agoya",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Warm Ivory Ink",
+        "canonical": "oklch(93.0% 0.024 85.8)",
+        "tonalRamp": [
+          "#100a02",
+          "#292316",
+          "#453f31",
+          "#645d4e",
+          "#847d6d",
+          "#a59e8e",
+          "#cbc3b3",
+          "#f6eedd"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ivory",
+        "canonical": "oklch(76.0% 0.023 83.3)",
+        "tonalRamp": [
+          "#100a02",
+          "#292317",
+          "#463f32",
+          "#645d4f",
+          "#847c6e",
+          "#a59d8f",
+          "#cbc3b4",
+          "#f6eede"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ivory",
+        "canonical": "oklch(63.2% 0.019 84.6)",
+        "tonalRamp": [
+          "#0f0a03",
+          "#28231a",
+          "#443f34",
+          "#635d52",
+          "#827d71",
+          "#a49e91",
+          "#cac3b7",
+          "#f4eee1"
+        ]
+      },
+      "spotify": {
+        "role": "secondary",
+        "displayName": "Spotify Mark Green",
+        "canonical": "oklch(77.0% 0.212 148.7)",
+        "tonalRamp": [
+          "#001200",
+          "#003200",
+          "#005600",
+          "#007a00",
+          "#009c22",
+          "#00c049",
+          "#59e47c",
+          "#b3ffc0"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Charcoal Paper",
+        "canonical": "oklch(21.8% 0.004 84.6)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#252422",
+          "#41403d",
+          "#5f5d5b",
+          "#7e7d7a",
+          "#9f9e9b",
+          "#c5c4c1",
+          "#f0eeeb"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Deep Charcoal",
+        "canonical": "oklch(18.7% 0.004 84.6)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#252422",
+          "#41403d",
+          "#5f5d5b",
+          "#7e7d7a",
+          "#9f9e9b",
+          "#c5c4c1",
+          "#f0eeeb"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Veil",
+        "canonical": "rgb(239 231 214 / 0.035)",
+        "tonalRamp": [
+          "#1b1a18",
+          "#1f1e1c",
+          "#22211f",
+          "#262523",
+          "#2a2927",
+          "#2e2d2a",
+          "#32302d",
+          "#363431"
+        ]
+      },
+      "chip": {
+        "role": "neutral",
+        "displayName": "Chip Veil",
+        "canonical": "rgb(239 231 214 / 0.07)",
+        "tonalRamp": [
+          "#1b1a18",
+          "#22211f",
+          "#292826",
+          "#302f2c",
+          "#373532",
+          "#3e3c38",
+          "#45433f",
+          "#4c4a45"
+        ]
+      },
+      "chip-hover": {
+        "role": "neutral",
+        "displayName": "Chip Veil, Pressed",
+        "canonical": "rgb(239 231 214 / 0.12)",
+        "tonalRamp": [
+          "#1b1a18",
+          "#252422",
+          "#302e2b",
+          "#3a3835",
+          "#45433f",
+          "#4f4d48",
+          "#5a5752",
+          "#64615b"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(239 231 214 / 0.14)",
+        "tonalRamp": [
+          "#1b1a18",
+          "#272624",
+          "#33322f",
+          "#3f3d3a",
+          "#4b4945",
+          "#575550",
+          "#63605b",
+          "#6f6c66"
+        ]
+      },
+      "media-outline": {
+        "role": "neutral",
+        "displayName": "Media Outline",
+        "canonical": "rgb(255 255 255 / 0.1)",
+        "tonalRamp": [
+          "#1b1a18",
+          "#232220",
+          "#2b2a28",
+          "#323130",
+          "#3a3937",
+          "#42413f",
+          "#4a4947",
+          "#52514f"
+        ]
+      },
+      "glass-smoke": {
+        "role": "neutral",
+        "displayName": "Glass Smoke",
+        "canonical": "oklch(19.6% 0.004 84.6)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#252422",
+          "#41403d",
+          "#5f5d5b",
+          "#7e7d7a",
+          "#9f9e9b",
+          "#c5c4c1",
+          "#f0eeeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Lora Italic. The featured project's title (Dream) only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Lora Italic. Centred section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Lora Italic. Project card titles and About story headings (32px from md)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lora Regular. Descriptions, About stories, testimonials; 60 to 65ch; text-wrap pretty."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Lora Regular. Card descriptions, roles, button and toast labels, player timestamps (tabular)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Lora Regular. Chips, the Spotify status line and its Listen on Spotify action."
+      }
+    },
+    "shadows": [
+      {
+        "name": "smoky-glass",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 10px 30px -8px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3)",
+        "purpose": "With backdrop-filter blur(20px) saturate(1.4) and a top-lit gradient over glass smoke. Spotify pill, player controls, motion toggle only."
+      },
+      {
+        "name": "floating-pill",
+        "value": "0 12px 32px -12px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.3)",
+        "purpose": "The email-copied toast."
+      },
+      {
+        "name": "play-badge",
+        "value": "0 8px 24px -6px rgb(0 0 0 / 0.5)",
+        "purpose": "The 64px play badge over a paused or blocked reel."
+      },
+      {
+        "name": "media-outline",
+        "value": "outline: 1px solid rgb(255 255 255 / 0.1); outline-offset: -1px",
+        "purpose": "Edges every media frame in place of a shadow."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--ink); outline-offset: 3px",
+        "purpose": "Global focus-visible ring, following each element's radius."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.33, 1, 0.68, 1)",
+        "purpose": "Entrances and exits: player scale-and-fade, Spotify card scale-and-fade, reel hover scale."
+      },
+      {
+        "name": "ease-swift",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "State colour, press scale, icon swaps."
+      },
+      {
+        "name": "dur-fast",
+        "value": "150ms",
+        "purpose": "State colour, press, exits."
+      },
+      {
+        "name": "dur-mid",
+        "value": "200ms",
+        "purpose": "Spotify pill expand, player backdrop fade, play badge fade."
+      },
+      {
+        "name": "dur-slow",
+        "value": "300ms",
+        "purpose": "Reel to player shared-element transition, toast enter, reel hover scale."
+      },
+      {
+        "name": "icon-swap",
+        "value": "300ms opacity + scale 0.25 to 1 + blur 4px to 0, ease-swift",
+        "purpose": "Cross-fading paired icons (copy/check, play/pause, sound)."
+      },
+      {
+        "name": "press",
+        "value": "scale 0.96",
+        "purpose": "Active state on pills and buttons."
+      },
+      {
+        "name": "ticker",
+        "value": "30px per second, linear, 1.2s delay, 40px loop gap",
+        "purpose": "Spotify track line, only when it overflows; stops for reduced motion or the motion toggle."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "shell",
+        "value": "1180px"
+      },
+      {
+        "name": "feature",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "The one ivory fill per section (Live site on Dream, Email me, Show more).",
+      "html": "<button class=\"ds-btn-solid\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"8\" width=\"14\" height=\"14\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span>Email me</span></button>",
+      "css": ".ds-btn-solid { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 9999px; background: var(--ink, #efe7d6); color: var(--paper, #1b1a18); font-family: var(--font-lora), 'Iowan Old Style', Georgia, serif; font-size: 0.9375rem; line-height: 1; cursor: pointer; transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1), scale 160ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-solid:hover { background: #fff8ea; } .ds-btn-solid:active { scale: 0.96; } .ds-btn-solid:focus-visible { outline: 2px solid var(--ink, #efe7d6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Every other action: chip veil pill with ivory text.",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg><span>Live site</span></a>",
+      "css": ".ds-btn-quiet { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 20px; border-radius: 9999px; background: var(--chip, rgb(239 231 214 / 0.07)); color: var(--ink, #efe7d6); font-family: var(--font-lora), 'Iowan Old Style', Georgia, serif; font-size: 0.9375rem; line-height: 1; text-decoration: none; transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1), scale 160ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-quiet:hover { background: var(--chip-hover, rgb(239 231 214 / 0.12)); } .ds-btn-quiet:active { scale: 0.96; } .ds-btn-quiet:focus-visible { outline: 2px solid var(--ink, #efe7d6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Static matte label for technologies. Never interactive.",
+      "html": "<ul class=\"ds-chip-row\"><li class=\"ds-chip\">Next.js</li><li class=\"ds-chip\">TypeScript</li><li class=\"ds-chip\">Postgres</li></ul>",
+      "css": ".ds-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 9999px; background: var(--chip, rgb(239 231 214 / 0.07)); color: var(--ink, #efe7d6); font-family: var(--font-lora), 'Iowan Old Style', Georgia, serif; font-size: 0.875rem; line-height: 1; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Raised veil with an 8px inset media frame, italic title, chips, muted description.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-media\"></div><div class=\"ds-card-body\"><h3 class=\"ds-card-title\">Kesi Yangu</h3><ul class=\"ds-chip-row\"><li class=\"ds-chip\">React</li><li class=\"ds-chip\">Node</li></ul><p class=\"ds-card-text\">A short description of what the project does and who it is for.</p></div></article>",
+      "css": ".ds-card { max-width: 340px; padding: 8px; border-radius: 36px; background: var(--paper-raised, rgb(239 231 214 / 0.035)); color: var(--ink, #efe7d6); font-family: var(--font-lora), 'Iowan Old Style', Georgia, serif; } .ds-media { aspect-ratio: 4 / 3; border-radius: 28px; overflow: hidden; background: var(--paper-deep, #141311); outline: 1px solid rgb(255 255 255 / 0.1); outline-offset: -1px; } .ds-card-body { padding: 20px 16px 16px; } .ds-card-title { margin: 0 0 12px; font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 1.18; letter-spacing: -0.008em; } .ds-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 9999px; background: var(--chip, rgb(239 231 214 / 0.07)); font-size: 0.875rem; line-height: 1; } .ds-card-text { margin: 12px 0 0; color: var(--ink-muted, #b8b0a1); font-size: 0.9375rem; line-height: 1.55; }"
+    },
+    {
+      "name": "Spotify Pill",
+      "kind": "nav",
+      "refersTo": "spotify-pill",
+      "description": "Smoky-glass now-playing pill at the top of the page; the system's only top-of-page chrome.",
+      "html": "<button class=\"ds-pill\"><span class=\"ds-pill-mark\"></span><span class=\"ds-pill-text\">Track title<span class=\"ds-pill-sep\">&middot;</span>Artist</span></button>",
+      "css": ".ds-pill { display: flex; align-items: center; gap: 10px; width: 320px; height: 44px; padding: 0 20px 0 14px; border: 0; border-radius: 22px; color: var(--ink, #efe7d6); font-family: var(--font-lora), 'Iowan Old Style', Georgia, serif; font-size: 0.9375rem; line-height: 1.4; text-align: left; cursor: pointer; background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 40%), color-mix(in oklab, #161513 58%, rgb(18 17 15 / 0.62)); backdrop-filter: blur(20px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 10px 30px -8px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3); } .ds-pill:focus-visible { outline: 2px solid var(--ink, #efe7d6); outline-offset: -4px; } .ds-pill-mark { width: 20px; height: 20px; flex: none; border-radius: 9999px; background: var(--spotify, #1ed760); } .ds-pill-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .ds-pill-sep { padding: 0 6px; color: var(--ink-faint, #8f897d); }"
+    },
+    {
+      "name": "Glass Control",
+      "kind": "button",
+      "refersTo": "glass-control",
+      "description": "44px smoky-glass round control: the motion toggle and the player's buttons.",
+      "html": "<button class=\"ds-glass-btn\" aria-label=\"Pause motion\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg></button>",
+      "css": ".ds-glass-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 9999px; color: var(--ink, #efe7d6); cursor: pointer; background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 40%), color-mix(in oklab, #161513 58%, rgb(18 17 15 / 0.62)); backdrop-filter: blur(20px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 10px 30px -8px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3); transition: scale 160ms cubic-bezier(0.2, 0, 0, 1); } .ds-glass-btn:active { scale: 0.96; } .ds-glass-btn:focus-visible { outline: 2px solid var(--ink, #efe7d6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Icon Link",
+      "kind": "button",
+      "refersTo": "icon-link",
+      "description": "36px pill with a 44px hit area for social links; muted at rest.",
+      "html": "<a class=\"ds-icon-link\" href=\"#\" aria-label=\"Friend's portfolio\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/></svg></a>",
+      "css": ".ds-icon-link { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 9999px; color: var(--ink-muted, #b8b0a1); transition: color 160ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms cubic-bezier(0.2, 0, 0, 1); } .ds-icon-link::before { content: ''; position: absolute; inset: -4px; } .ds-icon-link:hover { background: var(--chip, rgb(239 231 214 / 0.07)); color: var(--ink, #efe7d6); } .ds-icon-link:focus-visible { outline: 2px solid var(--ink, #efe7d6); outline-offset: 3px; }"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Centred italic headline, optional 96px hairline (Friends).",
+      "html": "<div class=\"ds-heading\"><h2>Friends</h2><span class=\"ds-rule\"></span></div>",
+      "css": ".ds-heading { display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--ink, #efe7d6); font-family: var(--font-lora), 'Iowan Old Style', Georgia, serif; } .ds-heading h2 { margin: 0; font-style: italic; font-weight: 400; font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem); line-height: 1.12; letter-spacing: -0.012em; text-wrap: balance; } .ds-rule { margin-top: 20px; width: 96px; height: 1px; background: var(--rule, rgb(239 231 214 / 0.14)); }"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Solid ivory pill confirming the email copy; visual only, mirrored to a live region.",
+      "html": "<div class=\"ds-toast\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>Email copied</span></div>",
+      "css": ".ds-toast { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px 0 16px; border-radius: 9999px; background: var(--ink, #efe7d6); color: var(--paper, #1b1a18); font-family: var(--font-lora), 'Iowan Old Style', Georgia, serif; font-size: 0.9375rem; line-height: 1; white-space: nowrap; box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.3); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Charcoal Sheet",
+    "overview": "**Creative North Star: \"The Charcoal Sheet\"**\n\nThe page is one dark sheet of rough paper, and Mike's work plays on it. The ground is a warm charcoal with two scanned-paper grains blended into it; everything Mike says is lettered on that sheet in warm ivory Lora, italic for anything that names something and upright for anything to be read. Colour does not belong to the interface. It arrives with the footage, the album art and the photographs, which sit above the grain as opaque, softly rounded frames, as if pinned onto the paper rather than printed into it.\n\nThe system is quiet so the media can be loud. There is no navigation bar, no accent hue and no bold weight; hierarchy comes from scale and from the italic voice. Grouping is done with a faint ivory veil (a card is the paper lifted by 3.5% ivory), never with a border or a shadow. The one exception to the matte world is a smoky liquid glass, reserved for the controls that sit over or near moving media: the Spotify pill, the reel player's control bar and the motion toggle.\n\nDensity is generous and cinematic. Sections sit a full screen-height apart on desktop, the featured reel is a 2.4:1 letterbox, and corners are large and concentric. Motion is reserved for the media itself, a slow ticker, and state changes that ease out briefly (a small scale and fade, 150 to 300ms); nothing animates on page load except the reels and the ticker.",
+    "keyCharacteristics": [
+      "Warm charcoal paper ground with a real scanned grain that never touches media.",
+      "One ink colour (warm ivory) in three strengths; no UI accent hue.",
+      "Lora only: italic for headings, titles and names; regular for reading text; weight 400 throughout.",
+      "Media in 28px frames with a 1px white 10% inner outline; cards in 36px tonal veils with an 8px inset.",
+      "Every interactive control is a pill.",
+      "Smoky glass only on media and playback controls."
+    ],
+    "rules": [
+      {
+        "name": "The Footage Is the Colour Rule",
+        "body": "The interface has no hue of its own. Colour on the page comes only from reels, cover art, photographs and Spotify's own mark. A new surface that needs emphasis gets scale, italic or the ivory fill, never a new colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ivory Fill Rule",
+        "body": "Each section carries at most one solid ivory button (Live site on Dream, Email me, Show more). Every other action is a quiet chip-veil pill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Grain Never Touches Media Rule",
+        "body": "The paper texture lives on the page behind all content (two high-passed CC0 scans, `hard-light`, 34% and 40% opacity, scrolling with the page). Media frames are opaque and sit above it; text and veil surfaces let it show through.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Italic names, regular reads. Every heading, title, person's name and track title is italic; every sentence meant to be read is upright. Weight never changes; hierarchy is scale plus voice.",
+        "section": "typography"
+      },
+      {
+        "name": "The Their Words in Full Ink Rule",
+        "body": "Friends' testimonials are set in full ivory ink; Mike's own descriptions and stories are set in muted ivory. Other people's words carry more weight on the page than his.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rationed Glass Rule",
+        "body": "Smoky glass belongs to playback and music controls that sit over or beside moving media: the Spotify pill, the player controls, and the motion toggle. Cards, chips, buttons and sections never get glass.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Veil, Not Border Rule",
+        "body": "Groups are defined by the 3.5% ivory veil. Hairlines are for a single rule under a heading and for underlines, not for outlining cards.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Concentric Corner Rule",
+        "body": "An outer radius equals the inner radius plus the padding between them. A new container around media is 36px if it insets by 8px; nothing nested uses a radius that fights its parent.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** use the theme tokens (`paper`, `ink`, `ink-muted`, `ink-faint`, `chip`, `rule`, radii, durations) through their utilities; components never hard-code a colour or radius.",
+      "**Do** set every heading, title and name in Lora Italic and every readable sentence in Lora Regular, at weight 400.",
+      "**Do** put all footage, portraits and cover art in the media frame: 28px corners, 1px white 10% inner outline, opaque, above the grain.",
+      "**Do** keep corners concentric: a container that insets media by 8px takes 36px.",
+      "**Do** make every control a pill with at least a 44px hit area and an accessible name.",
+      "**Do** move things with the one ease-out `cubic-bezier(0.33, 1, 0.68, 1)`, or for colour and icon swaps the swift curve `cubic-bezier(0.2, 0, 0, 1)`, at 150, 200 or 300ms. Make exits shorter and softer than enters, use a small scale and fade (never a morph or two layers fading over each other), and stop everything that moves on its own for reduced motion or the motion toggle.",
+      "**Do** keep faint ivory to meta text at 14px or larger."
+    ],
+    "donts": [
+      "**Don't** introduce a UI accent hue; the footage is the colour. No pink, ever.",
+      "**Don't** let the paper texture sit over footage or photographs.",
+      "**Don't** put smoky glass on cards, chips, buttons or section backgrounds; it is for the Spotify pill and playback controls only.",
+      "**Don't** outline or shadow cards; group with the raised veil.",
+      "**Don't** place more than one solid ivory button in a section.",
+      "**Don't** make chips interactive.",
+      "**Don't** use bold weights, uppercase labels or letterspaced eyebrows; hierarchy is scale and italic.",
+      "**Don't** add a navigation bar or animate anything on page load other than the reels and the ticker."
+    ]
+  }
+}
