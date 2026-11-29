@@ -14,33 +14,27 @@
 }
 
 /*
-  The card is a plain popover under the pill: it grows from the pill's centre
-  (Base UI's --transform-origin) with a small scale and fade. Exits are shorter
-  and softer than enters. Transitions, not keyframes, so a hover that changes
-  its mind mid-way just reverses.
+  The card. Its clip-path, tint and content opacity are driven by the morph in
+  SpotifyPill.tsx (Web Animations); these are only the resting values before it
+  runs, so nothing flashes on the first frame.
 */
+@property --tint-mix {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
 .spotify-card {
-  --glass-tint: #191414; /* Spotify: background from the artwork colour, else #191414. */
+  /* Spotify: background from the artwork colour, else Spotify's #191414. */
+  --glass-tint: color-mix(in oklab, var(--pill-cover, #191414) var(--tint-mix), #191414);
   max-width: calc(100vw - 2rem);
-  transform-origin: var(--transform-origin);
-  transition:
-    opacity var(--dur-mid) var(--ease-out),
-    scale var(--dur-mid) var(--ease-out),
-    translate var(--dur-mid) var(--ease-out);
+  clip-path: inset(0 calc((100% - var(--morph-pill-w, 20rem)) / 2) calc(100% - var(--pill-h)) round var(--pill-r));
 }
-.spotify-card-tinted {
-  --glass-tint: color-mix(in oklab, var(--pill-cover) 42%, #191414);
-}
-.spotify-card[data-starting-style] {
+.spotify-card-body {
   opacity: 0;
-  scale: 0.96;
-  translate: 0 -4px;
 }
-.spotify-card[data-ending-style] {
-  opacity: 0;
-  scale: 0.98;
-  translate: 0 -2px;
-  transition-duration: var(--dur-fast);
+/* Same tint as the card's starting frame, so the hand-over is invisible. */
+.spotify-trigger {
+  --glass-tint: #191414;
 }
 
 .spotify-art {
