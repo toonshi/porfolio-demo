@@ -23,7 +23,7 @@ FIRST VIEWPORT: The Spotify pill sits centred about 24px from the top. Under it,
 
 FORM: Pinned by the brief and wireframe (PRD.md visual direction plus Mike's Excalidraw frames). A roll was run afterwards only to record a reference; the pinned direction beats it. seed:beba247473e133ef
 
-Signature interaction (revised after Mike's review: the morph read as jarring): the centred player opens on the reel's current frame with a small scale and fade (from 96%, 200ms, ease-out `cubic-bezier(0.33, 1, 0.68, 1)`; exit 150ms to 98%), instant under reduced motion. Second signature: the Spotify pill morphs into its card as one glass surface (clip-path spring from the pill's box, content cross-fading inside it), per Mike. Motion grammar: one ease-out, 150/200/300ms, exits shorter and softer than enters, never two layers cross-fading. Nothing animates on page load except the reels themselves and the ticker.
+Signature interaction (revised after Mike's review: the morph read as jarring): the centred player opens on the reel's current frame with a small scale and fade (from 96%, 200ms, ease-out `cubic-bezier(0.33, 1, 0.68, 1)`; exit 150ms to 98%), instant under reduced motion. Second signature: the Spotify pill morphs into its card as one surface that really changes width and height (Vaul's curve, 500/400ms), its content laid out at final size and fading in from 95%, per Mike. Motion grammar: one ease-out, 150/200/300ms, exits shorter and softer than enters, never two layers cross-fading. Nothing animates on page load except the reels themselves and the ticker.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 

@@ -5,7 +5,6 @@ colors:
   ink: "#efe7d6"
   ink-muted: "#b8b0a1"
   ink-faint: "#8f897d"
-  spotify: "#1ed760"
   paper: "#1b1a18"
   paper-deep: "#141311"
   paper-raised: "rgb(239 231 214 / 0.035)"
@@ -153,7 +152,6 @@ A monochrome warm-ivory-on-charcoal palette where footage, cover art and photogr
 - **Warm Ivory Ink** (`ink`): the single ink. Headings, titles, friends' testimonial text, primary icon colour, the focus outline, text selection, and the one solid button fill per section. Inverted (ivory fill, charcoal text) it is the only "accent" the system has.
 
 ### Secondary
-- **Spotify Mark Green** (`spotify`): borrowed, not owned. Used only for the now-playing live dot inside the Spotify pill. The Spotify logos on the pill are Spotify's official white files, because Spotify only allows its green logo on pure black or white grounds. It is never applied to anything Mike's.
 
 ### Neutral
 - **Charcoal Paper** (`paper`): the page ground, the browser theme colour, and the text colour on ivory fills.
@@ -167,7 +165,7 @@ A monochrome warm-ivory-on-charcoal palette where footage, cover art and photogr
 - **Glass Smoke** (`glass-smoke`): the neutral tint inside the smoky glass; when the Spotify pill expands it switches to Spotify's #191414 and mixes in 42% of the cover art's average colour (Spotify's guidelines allow a background taken from the artwork).
 
 ### Named Rules
-**The Footage Is the Colour Rule.** The interface has no hue of its own. Colour on the page comes only from reels, cover art, photographs and the Spotify live dot. A new surface that needs emphasis gets scale, italic or the ivory fill, never a new colour.
+**The Footage Is the Colour Rule.** The interface has no hue of its own. Colour on the page comes only from reels, cover art and photographs. A new surface that needs emphasis gets scale, italic or the ivory fill, never a new colour.
 
 **The One Ivory Fill Rule.** Each section carries at most one solid ivory button (Live site on Dream, Email me, Show more). Every other action is a quiet chip-veil pill.
 
@@ -186,7 +184,7 @@ A monochrome warm-ivory-on-charcoal palette where footage, cover art and photogr
 - **Title** (italic 400, clamp 22.4 to 28px, line-height 1.18, -0.008em): project card titles and About story headings (About headings step up to 32px from md).
 - **Body** (regular 400, 17px, line-height 1.65, `text-wrap: pretty`): descriptions, About stories, testimonials. Capped at 60 to 65ch.
 - **Body Small** (regular 400, 15px, line-height 1.55): card descriptions, roles, button and toast labels, player timestamps (tabular figures).
-- **Label** (regular 400, 14px, line-height 1): chips, the Spotify status line and its "Listen on Spotify" action.
+- **Label** (regular 400, 14px, line-height 1): chips and the Spotify status line.
 
 Headings use `text-wrap: balance`. Nothing is uppercase, letterspaced, or bold.
 
@@ -254,13 +252,13 @@ Every reel, portrait and album cover sits in the same frame: 28px corners (14px 
 A modal dialog over paper at 90%. The centred 16:9 player opens on the reel's current frame with a small scale and fade: from 96% and transparent over 200ms on the ease-out, and out to 98% over 150ms. Under reduced motion it swaps instantly. There is no morph and no layered cross-fade. Below the frame on phones and floating over its bottom edge from sm, a glass pill holds play/pause, tabular timestamps, a 4px ivory seek track with a 14px thumb, sound and close, each a 44px pill target.
 
 ### Spotify Pill (signature)
-A 44px smoky-glass pill (up to 320px wide), centred at the top. Collapsed, it shows Spotify's official white icon (22px) and the track and artist, which scroll as a seamless ticker at 30px per second only when they overflow. Expanded, the pill morphs into a vertical card up to 384px wide (a Base UI popover placed exactly over the pill). It is one glass surface: the card starts clipped to the pill's own box, so its first frame looks like the pill, then a critically damped spring (no bounce, 460ms open, 340ms close, Web Animations) opens the clip to the full card. Inside the surface the pill's row fades out (140ms) and the card's content fades in with a 4px blur and a 6px drop (280ms). The glass tint moves from Spotify's #191414 to 42% of the cover colour. Closing runs in reverse; the real pill reappears and the card unmounts in the same frame, so the two never show together. Hovering back in mid-close reverses from wherever the clip is. Under reduced motion it swaps instantly. The card holds a header with Spotify's full white logo (22px tall, about 80px wide) and the live dot or relative timestamp, then the cover art as large as the card allows (up to 356px square), the full italic track title and artist (never truncated), and a full-width "Listen on Spotify" pill, while the glass takes on the cover's colour.
+A 44px smoky-glass pill (up to 320px wide), centred at the top. Collapsed, it shows Spotify's official white icon (22px) and the track and artist, which scroll as a seamless ticker at 30px per second only when they overflow. Expanded, the pill morphs into a vertical card up to 384px wide (a Base UI popover placed exactly over the pill). One surface really changes size: its width and height transition from the pill's to the card's on Vaul's curve `cubic-bezier(0.32, 0.72, 0, 1)` (500ms open, 400ms close), so its 1px edge, top highlight and shadow travel with the shape. The card's content is laid out at its final size from the first frame: the pill's row fades and scales to 95% as the content fades in from 95% with a 4px blur. The glass tint moves from Spotify's #191414 to 42% of the cover colour. Closing reverses; when the shrink lands, the real pill reappears and the card unmounts in the same frame. It is all CSS transitions, so a change of mind mid-way reverses smoothly. Under reduced motion it swaps instantly. The pill and card share a denser Spotify glass (88% tint, 24px blur, 1px white 9% edge, fine top highlight, deep shadow) so they stand off the paper, and the artist is set in ink-muted under the ink title. The card holds a header with Spotify's white icon (22px, in exactly the pill's icon position, so it holds still through the morph) and, only for a track that has stopped, how long ago it played ("14 minutes ago"); a playing track needs no label, then the cover art as large as the card allows (up to 356px square), the full italic track title and artist (never truncated), and the full title and artist. The cover and title together are the link to the track (no separate button; Spotify requires its metadata to link back), while the glass takes on the cover's colour.
 
 It follows Spotify's design guidelines (developer.spotify.com/documentation/design):
 - **Cover art** is square, uncropped (object-contain), with 8px corners and nothing over it: no outline, overlay or blur.
-- **Logos** are the official files, unaltered, above the minimum sizes (icon 21px, full logo 70px wide), with half-icon-height clear space.
+- **The icon** is the official white file, unaltered, at 22px (minimum 21px), with half-icon-height clear space. It is icon only, no wordmark, by Mike's choice: the guidelines prefer the full logo where there is room and allow the icon alone once the brand is established.
 - **Track metadata** always stays viewable in full.
-- **The link** uses Spotify's approved wording, and nothing implies Spotify endorses the page.
+- **The link** back to Spotify is the cover and title themselves (screen readers hear "Listen on Spotify, opens in a new tab"), and nothing implies Spotify endorses the page.
 
 Loading, empty and error states are the same pill, calm and inert.
 
@@ -286,7 +284,7 @@ A solid ivory pill (44px, 15px text, check icon) fixed bottom centre. Rendered b
 - **Do** put all footage and portraits in the media frame: 28px corners, 1px white 10% inner outline, opaque, above the grain. Spotify cover art is the exception: 8px corners, no outline, uncropped, per Spotify's rules.
 - **Do** keep corners concentric: a container that insets media by 8px takes 36px.
 - **Do** make every control a pill with at least a 44px hit area and an accessible name.
-- **Do** move things with the one ease-out `cubic-bezier(0.33, 1, 0.68, 1)`, or for colour and icon swaps the swift curve `cubic-bezier(0.2, 0, 0, 1)`, at 150, 200 or 300ms. Make exits shorter and softer than enters, use a small scale and fade (never a morph or two layers fading over each other), and stop everything that moves on its own for reduced motion or the motion toggle.
+- **Do** move things with the one ease-out `cubic-bezier(0.33, 1, 0.68, 1)` (shape changes like the Spotify morph use Vaul's `cubic-bezier(0.32, 0.72, 0, 1)`), or for colour and icon swaps the swift curve `cubic-bezier(0.2, 0, 0, 1)`, at 150, 200 or 300ms. Make exits shorter and softer than enters, use a small scale and fade (never a morph or two layers fading over each other), and stop everything that moves on its own for reduced motion or the motion toggle.
 - **Do** keep faint ivory to meta text at 14px or larger.
 
 ### Don't:

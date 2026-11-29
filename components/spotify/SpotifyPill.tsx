@@ -3,7 +3,7 @@
 import "./spotify.css";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Popover } from "@base-ui/react/popover";
-import { ArrowUpRight, Music2 } from "lucide-react";
+import { Music2 } from "lucide-react";
 import type { NowPlaying, Track } from "@/lib/content/types";
 import { useCoverColour, useNowPlaying, useStillMotion } from "./hooks";
 import { Ticker } from "./Ticker";
@@ -15,30 +15,23 @@ const ERROR_COPY = "Spotify is unavailable";
 
 type Listening = Extract<NowPlaying, { status: "playing" | "recent" }>;
 
-const HOVER_OPEN_MS = 60;
-const HOVER_CLOSE_MS = 140;
+const HOVER_OPEN_MS = 40;
+const HOVER_CLOSE_MS = 100;
 
-const quietSurface = "glass flex h-full items-center gap-2.5 rounded-(--pill-r) pr-5 pl-3.5";
+const quietSurface = "spotify-glass relative flex h-full items-center gap-2.5 rounded-(--pill-r) pr-5 pl-3.5";
 
 /*
   Spotify brand rules (developer.spotify.com/documentation/design):
   the green logo is only for pure black or white grounds, so on this smoky glass
-  we use the official white logo files, unaltered (never recoloured or dimmed).
-  The icon alone is for tight spaces (min 21px); with room, the full logo
-  (icon + wordmark, min 70px wide). Clear space: half the icon height.
+  we use the official white icon, unaltered (never recoloured or dimmed), at
+  22px (min 21px) with half its height as clear space. Icon only, no wordmark
+  (Mike's call): the guidelines prefer the full logo where there is room and
+  allow the icon alone once the Spotify brand is established.
 */
 function Mark() {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img src="/brand/spotify-icon-white.svg" alt="" aria-hidden width={22} height={22} className="size-[22px] shrink-0" />
-  );
-}
-
-function FullLogo() {
-  return (
-    // 823.46 x 225.25 artwork: 22px tall is about 80px wide.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src="/brand/spotify-full-logo-white.svg" alt="" aria-hidden width={80} height={22} className="h-[22px] w-auto shrink-0" />
   );
 }
 
@@ -83,7 +76,7 @@ function QuietPill({ data }: { data: NowPlaying | null }) {
  * Cover art exactly as Spotify serves it: square, never cropped (object-contain),
  * 8px corners (Spotify's radius for large displays), no outline, overlay or blur.
  */
-function Cover({ track }: { track: Track }) {
+function Cover({ track, decorative = false }: { track: Track; decorative?: boolean }) {
   const [failed, setFailed] = useState<string | null>(null);
   const cls = "spotify-art aspect-square w-full shrink-0 overflow-hidden";
   if (!track.albumArt || failed === track.albumArt) {
@@ -98,7 +91,7 @@ function Cover({ track }: { track: Track }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={track.albumArt}
-      alt={`Cover art for ${track.title} by ${track.artists}`}
+      alt={decorative ? "" : `Cover art for ${track.title} by ${track.artists}`}
       width={640}
       height={640}
       decoding="async"
@@ -108,58 +101,33 @@ function Cover({ track }: { track: Track }) {
   );
 }
 
+/**
+ * Playing needs no label: the cover and title already say it. Only a past
+ * track says something, and it says when. (Screen readers get both states in
+ * words via the card's description.)
+ */
 function Status({ data, checkedAt }: { data: Listening; checkedAt: number }) {
-  if (data.status === "playing") {
-    return (
-      <span className="flex items-center gap-2 text-[0.875rem] leading-none text-ink">
-        Now playing
-        <span aria-hidden className="spotify-live relative size-1.5 rounded-pill bg-spotify text-spotify" />
-      </span>
-    );
-  }
+  if (data.status === "playing") return null;
   const ago = relativeTime(data.playedAt, checkedAt || Date.parse(data.playedAt));
+  if (!ago) return null;
   return (
-    <span className="truncate text-[0.875rem] leading-none text-ink-muted">
-      Last played
-      {ago ? (
-        <>
-          <span aria-hidden className="px-1.5 text-ink-faint">
-            ·
-          </span>
-          <time dateTime={data.playedAt} className="text-ink-faint">
-            {ago}
-          </time>
-        </>
-      ) : null}
-    </span>
+    <time dateTime={data.playedAt} className="truncate text-[0.875rem] leading-none text-ink-faint">
+      {ago}
+    </time>
   );
 }
 
 /*
-  The morph. One glass surface: the card (Base UI's popup) sits exactly over the
-  pill and starts clipped to the pill's own box, so on frame one it looks like
-  the pill. A critically damped spring (no bounce) opens the clip to the full
-  card while, inside that same surface, the pill's row fades out and the card's
-  content fades in. Closing runs the reverse, then the real pill reappears and
-  the card unmounts in the same frame, so the two never show at once.
-  Interrupting (hover back in mid-close) reverses from wherever the clip is.
-  Native Web Animations, no animation library.
+  The morph. One surface really changes size: the card (Base UI's popup) sits
+  over the pill at the pill's exact width and height, then its width and height
+  transition to the card's (Vaul's curve, see spotify.css), so its border,
+  highlight and shadow travel with the shape. The card's content is laid out at
+  its final size from the start and only fades and settles in. Everything is a
+  CSS transition, so a change of mind mid-way simply reverses. Closing runs in
+  reverse; when it lands, the real pill reappears and the card unmounts in the
+  same frame.
 */
-const OPEN_MS = 460;
-const CLOSE_MS = 340;
-const SHADOW_ROOM = 40; // the open clip reaches past the card so its shadow shows
-
-/** x(t) = 1 - (1 + wt)e^(-wt): a critically damped spring, sampled for CSS linear(). */
-const SPRING = (() => {
-  const w = 9.2;
-  const n = 48;
-  const pts = Array.from({ length: n + 1 }, (_, i) => {
-    const t = i / n;
-    return i === n ? 1 : +(1 - (1 + w * t) * Math.exp(-w * t)).toFixed(4);
-  });
-  return `linear(${pts.join(", ")})`;
-})();
-const EASE_OUT = "cubic-bezier(0.33, 1, 0.68, 1)";
+const CLOSE_MS = 400; // matches the closing transition in spotify.css
 
 function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -168,140 +136,72 @@ function prefersReducedMotion() {
 type MorphRefs = {
   popup: RefObject<HTMLDivElement | null>;
   trigger: RefObject<HTMLButtonElement | null>;
-  row: RefObject<HTMLDivElement | null>;
   body: RefObject<HTMLDivElement | null>;
   actions: RefObject<Popover.Root.Actions | null>;
-  running: RefObject<Animation[]>;
   open: RefObject<boolean>;
 };
 
-function geometry(el: HTMLElement, r: MorphRefs) {
+function sizes(el: HTMLElement, r: MorphRefs) {
   const trigger = r.trigger.current;
-  const pillW = trigger?.offsetWidth ?? el.offsetWidth;
-  const pillH = trigger?.offsetHeight ?? 44;
-  const radius = pillH / 2;
-  const x = Math.max(0, (el.offsetWidth - pillW) / 2);
-  const b = Math.max(0, el.offsetHeight - pillH);
-  el.style.setProperty("--morph-pill-w", `${pillW}px`);
-  return {
-    closed: `inset(0px ${x}px ${b}px ${x}px round ${radius}px)`,
-    opened: `inset(-${SHADOW_ROOM}px -${SHADOW_ROOM}px -${SHADOW_ROOM}px -${SHADOW_ROOM}px round ${radius}px)`,
-  };
+  const body = r.body.current;
+  const pill = { w: trigger?.offsetWidth ?? 320, h: trigger?.offsetHeight ?? 44 };
+  el.style.setProperty("--morph-pill-w", `${pill.w}px`);
+  return { pill, card: { w: body?.offsetWidth ?? pill.w, h: body?.offsetHeight ?? pill.h } };
 }
 
-/** Freeze every running morph animation where it is, so the next one starts from there. */
-function settle(r: MorphRefs) {
-  for (const a of r.running.current) {
-    try {
-      a.commitStyles();
-    } catch {}
-    a.cancel();
-  }
-  r.running.current = [];
+function setSize(el: HTMLElement, size: { w: number; h: number }) {
+  el.style.width = `${size.w}px`;
+  el.style.height = `${size.h}px`;
 }
 
 function morphOpen(el: HTMLElement, r: MorphRefs) {
-  // Cover the pill on this frame; the card's first frame is an exact copy of it.
+  // Cover the pill on this frame; the card starts as an exact copy of it.
   if (r.trigger.current) r.trigger.current.style.opacity = "0";
-  const g = geometry(el, r);
-  const reopening = el.dataset.morph === "closing";
-  el.dataset.morph = "opening";
-  const tintFrom = reopening ? getComputedStyle(el).getPropertyValue("--tint-mix") || "0%" : "0%";
-  const clipFrom = reopening ? getComputedStyle(el).clipPath : g.closed;
-  settle(r);
-  const row = r.row.current;
-  const body = r.body.current;
-  if (prefersReducedMotion()) {
-    el.style.clipPath = g.opened;
-    el.style.setProperty("--tint-mix", "42%");
-    if (row) row.style.opacity = "0";
-    if (body) Object.assign(body.style, { opacity: "1", translate: "0 0", filter: "none" });
-    return;
+  const { pill, card } = sizes(el, r);
+  if (!el.dataset.morph) {
+    // Fresh mount: place it at the pill's size without a transition, then let it grow.
+    el.style.transition = "none";
+    setSize(el, pill);
+    void el.offsetWidth;
+    el.style.transition = "";
   }
-  const anims = [
-    el.animate([{ clipPath: clipFrom }, { clipPath: g.opened }], { duration: OPEN_MS, easing: SPRING, fill: "forwards" }),
-    el.animate([{ "--tint-mix": tintFrom }, { "--tint-mix": "42%" }], { duration: OPEN_MS, easing: EASE_OUT, fill: "forwards" }),
-  ];
-  if (row)
-    anims.push(
-      row.animate([{ opacity: getComputedStyle(row).opacity, filter: "blur(0px)" }, { opacity: 0, filter: "blur(4px)" }], {
-        duration: 140,
-        easing: EASE_OUT,
-        fill: "forwards",
-      }),
-    );
-  if (body)
-    anims.push(
-      body.animate(
-        [
-          { opacity: getComputedStyle(body).opacity, translate: "0 -6px", filter: "blur(4px)" },
-          { opacity: 1, translate: "0 0", filter: "blur(0px)" },
-        ],
-        { duration: 280, delay: 30, easing: EASE_OUT, fill: "both" },
-      ),
-    );
-  r.running.current = anims;
+  el.dataset.morph = "open";
+  setSize(el, card);
 }
 
-/**
- * The popup's ref: start the morph when it attaches. Base UI merges refs and
- * re-attaches on renders, so a null here is not "the card left"; the pill is
- * restored only when the close finishes.
- */
+/** The popup's ref. Base UI merges refs and re-attaches on renders, so only a real element counts. */
 function attachPopup(el: HTMLDivElement | null, r: MorphRefs) {
-  if (el) r.popup.current = el;
-  if (el && r.open.current && el.dataset.morph !== "opening") morphOpen(el, r);
+  if (!el) return;
+  r.popup.current = el;
+  if (r.open.current && el.dataset.morph !== "open") morphOpen(el, r);
 }
 
 function morphClose(el: HTMLElement, r: MorphRefs) {
+  el.dataset.morph = "closing";
   const finish = () => {
+    if (el.dataset.morph !== "closing" || r.open.current) return; // reopened mid-way
     if (r.trigger.current) r.trigger.current.style.opacity = "";
-    settle(r);
     delete el.dataset.morph;
     if (r.popup.current === el) r.popup.current = null;
     r.actions.current?.unmount();
   };
   if (prefersReducedMotion()) {
     // Next frame: Base UI has entered its closing phase by then and accepts the unmount.
-    el.dataset.morph = "closing";
-    requestAnimationFrame(() => {
-      if (el.dataset.morph === "closing" && !r.open.current) finish();
-    });
+    requestAnimationFrame(finish);
     return;
   }
-  const g = geometry(el, r);
-  const clipFrom = getComputedStyle(el).clipPath;
-  const tintFrom = getComputedStyle(el).getPropertyValue("--tint-mix") || "42%";
-  el.dataset.morph = "closing";
-  settle(r);
-  const row = r.row.current;
-  const body = r.body.current;
-  const clip = el.animate([{ clipPath: clipFrom }, { clipPath: g.closed }], { duration: CLOSE_MS, easing: SPRING, fill: "forwards" });
-  const anims = [clip, el.animate([{ "--tint-mix": tintFrom }, { "--tint-mix": "0%" }], { duration: CLOSE_MS, easing: EASE_OUT, fill: "forwards" })];
-  if (body)
-    anims.push(
-      body.animate([{ opacity: getComputedStyle(body).opacity, filter: "blur(0px)" }, { opacity: 0, filter: "blur(4px)" }], {
-        duration: 120,
-        easing: EASE_OUT,
-        fill: "forwards",
-      }),
-    );
-  if (row)
-    anims.push(
-      row.animate([{ opacity: getComputedStyle(row).opacity, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)" }], {
-        duration: 180,
-        delay: 70,
-        easing: EASE_OUT,
-        fill: "both",
-      }),
-    );
-  r.running.current = anims;
-  clip.finished.then(
-    () => {
-      if (el.dataset.morph === "closing" && !r.open.current) finish();
-    },
-    () => {},
-  );
+  setSize(el, sizes(el, r).pill);
+  // Finish when the shrink actually lands; the timer only covers a missed transitionend.
+  const onEnd = (e: TransitionEvent) => {
+    if (e.target !== el || e.propertyName !== "height") return;
+    el.removeEventListener("transitionend", onEnd);
+    finish();
+  };
+  el.addEventListener("transitionend", onEnd);
+  window.setTimeout(() => {
+    el.removeEventListener("transitionend", onEnd);
+    finish();
+  }, CLOSE_MS + 200);
 }
 
 /**
@@ -325,9 +225,7 @@ function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number
   const actionsRef = useRef<Popover.Root.Actions | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popupRef = useRef<HTMLDivElement | null>(null);
-  const rowRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const running = useRef<Animation[]>([]);
   // Mirrors `open` for the portal ref callback, which runs before effects would sync it.
   const openRef = useRef(false);
   const changeOpen = (next: boolean) => {
@@ -336,7 +234,7 @@ function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number
   };
 
   const refs = useMemo<MorphRefs>(
-    () => ({ popup: popupRef, trigger: triggerRef, row: rowRef, body: bodyRef, actions: actionsRef, running, open: openRef }),
+    () => ({ popup: popupRef, trigger: triggerRef, body: bodyRef, actions: actionsRef, open: openRef }),
     [],
   );
 
@@ -389,7 +287,7 @@ function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number
             openedByFocus.current = true;
             changeOpen(true);
           }}
-          className="spotify-trigger glass flex h-(--pill-h) w-full cursor-pointer items-center gap-2.5 rounded-(--pill-r) pr-5 pl-3.5 text-left select-none focus-visible:rounded-(--pill-r)"
+          className="spotify-trigger spotify-glass relative flex h-(--pill-h) w-full cursor-pointer items-center gap-2.5 rounded-(--pill-r) pr-5 pl-3.5 text-left select-none focus-visible:rounded-(--pill-r)"
         >
           <Mark />
           <span className="min-w-0 flex-1">
@@ -397,7 +295,7 @@ function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number
               <span className="text-[0.9375rem] leading-[1.4] text-ink">
                 {track.title}
                 <span className="px-1.5 text-ink-faint">·</span>
-                {track.artists}
+                <span className="text-ink-muted">{track.artists}</span>
               </span>
             </Ticker>
           </span>
@@ -411,56 +309,59 @@ function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number
           sideOffset={({ anchor }) => -anchor.height}
           collisionAvoidance={{ side: "none", align: "shift" }}
           collisionPadding={16}
-          className="spotify-pill z-40"
+          className="spotify-pill z-40 w-(--pill-w-open)"
         >
           <Popover.Popup
             ref={popupCallback}
             initialFocus={() => !openedByFocus.current}
-            className="spotify-card glass relative flex w-(--pill-w-open) flex-col rounded-(--pill-r) outline-none"
+            className="spotify-card spotify-glass relative mx-auto overflow-hidden rounded-(--pill-r) outline-none"
             style={cover ? ({ "--pill-cover": cover } as CSSProperties) : undefined}
           >
             {/* The pill's own row, so the card's first frame matches the pill exactly. */}
             <div
-              ref={rowRef}
               aria-hidden
-              className="pointer-events-none absolute top-0 left-1/2 flex h-(--pill-h) w-(--morph-pill-w,var(--pill-w)) -translate-x-1/2 items-center gap-2.5 pr-5 pl-3.5"
+              className="spotify-card-row pointer-events-none absolute top-0 left-1/2 flex h-(--pill-h) w-(--morph-pill-w,var(--pill-w)) -translate-x-1/2 items-center gap-2.5 pr-5 pl-3.5"
             >
               <Mark />
               <span className="min-w-0 flex-1 truncate text-[0.9375rem] leading-[1.4] text-ink">
                 {track.title}
                 <span className="px-1.5 text-ink-faint">·</span>
-                {track.artists}
+                <span className="text-ink-muted">{track.artists}</span>
               </span>
             </div>
 
-            <div ref={bodyRef} className="spotify-card-body flex flex-col">
+            {/* Laid out at the card's final width from the first frame; the box grows to reveal it. */}
+            <div ref={bodyRef} className="spotify-card-body absolute top-0 left-1/2 flex w-(--pill-w-open) -translate-x-1/2 flex-col">
               <div aria-hidden className="flex h-(--pill-h) shrink-0 items-center justify-between gap-4 pr-(--pill-pad) pl-3.5">
-                <FullLogo />
+                <Mark />
                 <Status data={data} checkedAt={checkedAt} />
               </div>
               <div className="flex flex-col px-(--pill-pad) pb-(--pill-pad)">
-                <Cover track={track} />
-                {/* Full title and artist, never truncated here (Spotify: the entire metadata must be viewable). */}
-                <div className="px-1.5 pt-4">
-                  <Popover.Title className="text-[1.375rem] leading-[1.2] tracking-[-0.008em] text-balance text-ink italic [overflow-wrap:anywhere]">
-                    {track.title}
-                  </Popover.Title>
-                  <Popover.Description className="mt-1 text-[0.9375rem] leading-[1.4] text-pretty text-ink-muted">
-                    {track.artists}
-                    <span className="sr-only">
-                      {data.status === "playing" ? ", now playing on Spotify" : `, last played on Spotify${when ? ` ${when}` : ""}`}
-                    </span>
-                  </Popover.Description>
-                </div>
+                {/*
+                  The cover and title are the link to the track (Spotify requires its
+                  metadata to link back; no separate button). The art is decorative
+                  inside the link, so the link's name is the title and artist.
+                */}
                 <a
                   href={track.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative mt-4 inline-flex h-11 items-center justify-center gap-1.5 rounded-pill bg-chip px-5 text-[0.9375rem] leading-none text-ink transition-[background-color,scale] duration-(--dur-fast) ease-swift select-none hover:bg-chip-hover focus-visible:rounded-pill active:scale-[0.96]"
+                  className="group/track block cursor-pointer rounded-(--art-r) focus-visible:rounded-(--art-r)"
                 >
-                  Listen on Spotify
-                  <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-[18px]" />
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <Cover track={track} decorative />
+                  {/* Full title and artist, never truncated here (Spotify: the entire metadata must be viewable). */}
+                  <div className="px-1.5 pt-4 pb-1.5">
+                    <Popover.Title className="text-[1.375rem] leading-[1.2] tracking-[-0.008em] text-balance text-ink italic underline decoration-transparent decoration-1 underline-offset-[0.2em] transition-[text-decoration-color] duration-(--dur-fast) ease-swift [overflow-wrap:anywhere] group-hover/track:decoration-rule">
+                      {track.title}
+                    </Popover.Title>
+                    <Popover.Description className="mt-1 text-[0.9375rem] leading-[1.4] text-pretty text-ink-muted">
+                      {track.artists}
+                      <span className="sr-only">
+                        {data.status === "playing" ? ", now playing on Spotify" : `, last played on Spotify${when ? ` ${when}` : ""}`}
+                        . Listen on Spotify (opens in a new tab)
+                      </span>
+                    </Popover.Description>
+                  </div>
                 </a>
               </div>
             </div>

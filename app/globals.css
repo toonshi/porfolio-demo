@@ -13,7 +13,6 @@
   --color-rule: var(--rule);
   --color-chip: var(--chip);
   --color-chip-hover: var(--chip-hover);
-  --color-spotify: var(--spotify);
 
   /* Legacy aliases so the old /projects and /skills routes still render. */
   --color-background: var(--paper);
@@ -36,10 +35,11 @@
   --radius-thumb: 20px;
   --radius-pill: 9999px;
 
-  /* One ease-out for everything that enters, moves or leaves: decisive start,
-     soft landing, no long creep at the end. */
-  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
-  --ease-swift: cubic-bezier(0.2, 0, 0, 1);
+  /* Easing utilities point at the runtime curves in :root, so hand-written CSS
+     (which can't see inline theme values) uses the very same curves. */
+  --ease-out: var(--curve-out);
+  --ease-swift: var(--curve-swift);
+  --ease-sheet: var(--curve-sheet);
 }
 
 :root {
@@ -52,10 +52,17 @@
   --rule: rgb(239 231 214 / 0.14);
   --chip: rgb(239 231 214 / 0.07);
   --chip-hover: rgb(239 231 214 / 0.12);
-  --spotify: #1ed760;
   --media-outline: rgb(255 255 255 / 0.1);
 
   /* Exits use the shorter step of their enter (open 200 / close 150). */
+  /* One ease-out for everything that enters, moves or leaves: decisive start,
+     soft landing, no long creep at the end. */
+  --curve-out: cubic-bezier(0.33, 1, 0.68, 1);
+  /* Colour and icon swaps. */
+  --curve-swift: cubic-bezier(0.2, 0, 0, 1);
+  /* Vaul's sheet curve: for things that change shape (the Spotify morph). */
+  --curve-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
   --dur-fast: 150ms;
   --dur-mid: 200ms;
   --dur-slow: 300ms;
