@@ -37,6 +37,17 @@ Use alternating text and image sections on desktop. Keep each image with its cor
 | Dreams & Passions | Mentorship, telling the best stories, and making solutions for Mike’s community. |
 | Hobbies | Running and hiking, restaurants, and conversations. |
 
+Four portrait photos are available for the alternating About layout. These placements are suggestions for the mockup.
+
+| Section | Photo | Composition |
+| --- | --- | --- |
+| Career | [Suited portrait](assets/about/suited-portrait.png) | Front-facing outdoor portrait in a suit and tie. |
+| Ventures | [Window portrait](assets/about/window-portrait.png) | Side profile looking out the window. Placement depends on the final Ventures copy. |
+| Dreams & Passions | [Reading](assets/about/reading.png) | Profile with an open book. Preserve the book in the crop for the storytelling section. |
+| Hobbies | [Outdoors](assets/about/outdoors.png) | Seated in the grass, a natural fit for running and hiking. |
+
+The four PNGs identify Figma as the export software. Photographer credits are unconfirmed.
+
 End About with an **Email me** button and copy icon. Activation copies Mike’s address and shows an “Email copied” toast after success. Announce success to assistive technology. If copying fails, expose the address for manual copying.
 
 ### Friends
