@@ -24,7 +24,7 @@ export default function Home() {
         </div>
 
         <section aria-labelledby="now" className={`${shell} pt-10 sm:pt-14`}>
-          <SectionHeading id="now" className="mb-8 sm:mb-10">
+          <SectionHeading id="now" className="mb-3 sm:mb-4">
             What I&rsquo;m working on rn
           </SectionHeading>
           <ProjectFeature project={dream} />

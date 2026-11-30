@@ -20,7 +20,7 @@ function initials(name: string) {
 function Portrait({ name, photo }: { name: string; photo?: string }) {
   if (photo) {
     return (
-      <div className="media-frame relative aspect-square w-full max-sm:size-14 max-sm:rounded-[16px]!">
+      <div className="media-frame relative aspect-square w-full max-sm:size-14 max-sm:rounded-thumb!">
         <Image
           src={photo}
           alt=""
@@ -34,7 +34,7 @@ function Portrait({ name, photo }: { name: string; photo?: string }) {
   return (
     <div
       aria-hidden
-      className="@container flex aspect-square w-full items-center justify-center rounded-media bg-chip select-none max-sm:size-14 max-sm:rounded-[16px]"
+      className="@container flex aspect-square w-full items-center justify-center rounded-media bg-chip select-none max-sm:size-14 max-sm:rounded-thumb"
     >
       <span className="font-serif text-[34cqi] leading-none tracking-[-0.02em] text-ink-muted italic">
         {initials(name)}

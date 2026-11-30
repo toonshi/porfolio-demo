@@ -4,7 +4,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 type Variant = "solid" | "quiet";
 
 const base =
-  "group/button inline-flex min-h-11 items-center justify-center gap-2 rounded-pill px-5 text-[0.9375rem] leading-none " +
+  "group/button inline-flex min-h-11 items-center justify-center gap-2 rounded-thumb px-5 text-[0.9375rem] leading-none " +
   "transition-[background-color,color,scale] duration-(--dur-fast) ease-swift select-none " +
   "disabled:pointer-events-none disabled:opacity-50";
 

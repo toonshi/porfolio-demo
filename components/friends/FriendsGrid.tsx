@@ -22,7 +22,7 @@ export function FriendsGrid({ initial, children }: { initial: number; children: 
 
   return (
     <>
-      <ul ref={listRef} id="friends-list" className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+      <ul ref={listRef} id="friends-list" className="mx-auto grid max-w-[850px] grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
         {items.map((item, i) => (
           <li key={isValidElement(item) && item.key != null ? item.key : i} hidden={!expanded && i >= initial}>
             {item}

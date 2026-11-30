@@ -78,11 +78,11 @@ function QuietPill({ data }: { data: NowPlaying | null }) {
  */
 function Cover({ track, decorative = false }: { track: Track; decorative?: boolean }) {
   const [failed, setFailed] = useState<string | null>(null);
-  const cls = "spotify-art aspect-square w-full shrink-0 overflow-hidden";
+  const cls = "absolute inset-0 size-full overflow-hidden";
   if (!track.albumArt || failed === track.albumArt) {
     return (
       <span aria-hidden className={`${cls} flex items-center justify-center bg-chip text-ink-faint`}>
-        <Music2 strokeWidth={1.5} className="size-12" />
+        <Music2 strokeWidth={1.5} className="size-6" />
       </span>
     );
   }
@@ -106,17 +106,6 @@ function Cover({ track, decorative = false }: { track: Track; decorative?: boole
  * track says something, and it says when. (Screen readers get both states in
  * words via the card's description.)
  */
-function Status({ data, checkedAt }: { data: Listening; checkedAt: number }) {
-  if (data.status === "playing") return null;
-  const ago = relativeTime(data.playedAt, checkedAt || Date.parse(data.playedAt));
-  if (!ago) return null;
-  return (
-    <time dateTime={data.playedAt} className="truncate text-[0.875rem] leading-none text-ink-faint">
-      {ago}
-    </time>
-  );
-}
-
 /*
   The morph. One surface really changes size: the card (Base UI's popup) sits
   over the pill at the pill's exact width and height, then its width and height
@@ -332,38 +321,22 @@ function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number
 
             {/* Laid out at the card's final width from the first frame; the box grows to reveal it. */}
             <div ref={bodyRef} className="spotify-card-body absolute top-0 left-1/2 flex w-(--pill-w-open) -translate-x-1/2 flex-col">
-              <div aria-hidden className="flex h-(--pill-h) shrink-0 items-center justify-between gap-4 pr-(--pill-pad) pl-3.5">
-                <Mark />
-                <Status data={data} checkedAt={checkedAt} />
-              </div>
-              <div className="flex flex-col px-(--pill-pad) pb-(--pill-pad)">
-                {/*
-                  The cover and title are the link to the track (Spotify requires its
-                  metadata to link back; no separate button). The art is decorative
-                  inside the link, so the link's name is the title and artist.
-                */}
-                <a
-                  href={track.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/track block cursor-pointer rounded-(--art-r) focus-visible:rounded-(--art-r)"
-                >
-                  <Cover track={track} decorative />
-                  {/* Full title and artist, never truncated here (Spotify: the entire metadata must be viewable). */}
-                  <div className="px-1.5 pt-4 pb-1.5">
-                    <Popover.Title className="text-[1.375rem] leading-[1.2] tracking-[-0.008em] text-balance text-ink italic underline decoration-transparent decoration-1 underline-offset-[0.2em] transition-[text-decoration-color] duration-(--dur-fast) ease-swift [overflow-wrap:anywhere] group-hover/track:decoration-rule">
-                      {track.title}
-                    </Popover.Title>
-                    <Popover.Description className="mt-1 text-[0.9375rem] leading-[1.4] text-pretty text-ink-muted">
-                      {track.artists}
-                      <span className="sr-only">
-                        {data.status === "playing" ? ", now playing on Spotify" : `, last played on Spotify${when ? ` ${when}` : ""}`}
-                        . Listen on Spotify (opens in a new tab)
-                      </span>
-                    </Popover.Description>
-                  </div>
-                </a>
-              </div>
+              <a href={track.url} target="_blank" rel="noopener noreferrer"
+                className="group/track relative isolate flex aspect-square flex-col justify-end overflow-hidden focus-visible:outline-offset-[-3px]">
+                <Cover track={track} decorative />
+                <div className="relative z-10 bg-linear-to-t from-black/95 via-black/80 to-transparent px-4 pt-12 pb-4 text-white [overflow-wrap:anywhere]">
+                  <span className="text-xs text-white/85">
+                    {data.status === "playing" ? "Now playing" : "Last played"} · Spotify
+                  </span>
+                  <Popover.Title className="mt-1 text-lg leading-tight text-white group-hover/track:underline">
+                    {track.title}
+                  </Popover.Title>
+                  <Popover.Description className="mt-1 text-sm leading-tight text-white/90">
+                    {track.artists}<span className="sr-only">. Open track on Spotify</span>
+                  </Popover.Description>
+                </div>
+                <span aria-hidden className="absolute top-3 right-3 rounded-full bg-black/65 px-2 text-white">&nearr;</span>
+              </a>
             </div>
           </Popover.Popup>
         </Popover.Positioner>

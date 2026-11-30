@@ -30,9 +30,9 @@
   --font-display: var(--font-lora), Georgia, serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --radius-media: 28px;
-  --radius-card: 36px;
-  --radius-thumb: 20px;
+  --radius-media: 8px;
+  --radius-card: 12px;
+  --radius-thumb: 6px;
   --radius-pill: 9999px;
 
   /* Easing utilities point at the runtime curves in :root, so hand-written CSS
@@ -92,32 +92,15 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/*
-  Scanned paper: two high-passed CC0 scans (neutral grey, see the PNGs'
-  embedded provenance) blended into the charcoal. They scroll with the page
-  like a sheet, sit under all content, and never touch media (media is opaque
-  and above them). hard-light so the grain both lifts and sinks on a dark ground.
-*/
-body::before,
-body::after {
+/* A fine matte grain sits underneath the page content. */
+body::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  mix-blend-mode: hard-light;
-}
-body::before {
-  /* tooth: fine fibre and pits */
-  background-image: url("/texture/paper-tooth.png");
-  background-size: 1024px 600px;
-  opacity: 0.34;
-}
-body::after {
-  /* crumple: large, uneven tonal drift */
-  background-image: url("/texture/paper-crumple.png");
-  background-size: 1400px 1400px;
-  opacity: 0.4;
+  background: url("/texture/charcoal-grain.png") repeat;
+  opacity: 0.065;
 }
 
 ::selection {

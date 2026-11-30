@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 /** Matte translucent label. Static, never interactive. */
 export function Chip({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex h-8 items-center rounded-pill bg-chip px-3.5 text-[0.875rem] leading-none text-ink">
+    <span className="inline-flex h-8 items-center rounded-thumb bg-chip px-3.5 text-[0.875rem] leading-none text-ink">
       {children}
     </span>
   );
