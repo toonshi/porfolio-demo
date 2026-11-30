@@ -21,7 +21,7 @@ export function SocialRow({ name, links }: { name: string; links: SocialLinks })
   if (present.length === 0) return null;
   return (
     // px-2 + the 8px inner inset of each 36px IconLink lines the glyphs up with the text above.
-    <ul aria-label={`${name}’s links`} className="mt-auto flex flex-wrap gap-2 px-2 pb-2">
+    <ul aria-label={`${name}’s links`} className="mt-auto flex flex-wrap justify-center gap-2 px-2 pb-2">
       {present.map((e) => (
         <li key={e.key}>
           <IconLink href={links[e.key] as string} label={e.label(name)} size={e.size}>

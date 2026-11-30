@@ -18,7 +18,7 @@ const shell = "mx-auto w-full max-w-[1180px] px-(--gutter)";
 export default function Home() {
   return (
     <ReelProvider>
-      <main className="pb-(--section-gap)">
+      <main className="text-center pb-(--section-gap)">
         <div className={`${shell} flex justify-center pt-6`}>
           <SpotifyPill />
         </div>

@@ -28,7 +28,7 @@ export type AboutStory = {
   id: "career" | "ventures" | "dreams" | "hobbies";
   heading: string;
   body: string[];
-  image: { src: string; alt: string; width: number; height: number; /** CSS object-position */ focus?: string };
+  image: { src: string; alt: string; width: number; height: number; /** CSS object-position */ focus?: string; zoom?: number };
   placeholder: boolean;
 };
 

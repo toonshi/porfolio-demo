@@ -78,7 +78,7 @@ function QuietPill({ data }: { data: NowPlaying | null }) {
  */
 function Cover({ track, decorative = false }: { track: Track; decorative?: boolean }) {
   const [failed, setFailed] = useState<string | null>(null);
-  const cls = "absolute inset-0 size-full overflow-hidden";
+  const cls = "block aspect-square w-full overflow-hidden rounded-[4px] lg:rounded-[8px]";
   if (!track.albumArt || failed === track.albumArt) {
     return (
       <span aria-hidden className={`${cls} flex items-center justify-center bg-chip text-ink-faint`}>
@@ -322,20 +322,9 @@ function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number
             {/* Laid out at the card's final width from the first frame; the box grows to reveal it. */}
             <div ref={bodyRef} className="spotify-card-body absolute top-0 left-1/2 flex w-(--pill-w-open) -translate-x-1/2 flex-col">
               <a href={track.url} target="_blank" rel="noopener noreferrer"
-                className="group/track relative isolate flex aspect-square flex-col justify-end overflow-hidden focus-visible:outline-offset-[-3px]">
+                aria-label={label + ". Listen on Spotify (opens in a new tab)"}
+                className="block focus-visible:outline-offset-[-3px]">
                 <Cover track={track} decorative />
-                <div className="relative z-10 bg-linear-to-t from-black/95 via-black/80 to-transparent px-4 pt-12 pb-4 text-white [overflow-wrap:anywhere]">
-                  <span className="text-xs text-white/85">
-                    {data.status === "playing" ? "Now playing" : "Last played"} · Spotify
-                  </span>
-                  <Popover.Title className="mt-1 text-lg leading-tight text-white group-hover/track:underline">
-                    {track.title}
-                  </Popover.Title>
-                  <Popover.Description className="mt-1 text-sm leading-tight text-white/90">
-                    {track.artists}<span className="sr-only">. Open track on Spotify</span>
-                  </Popover.Description>
-                </div>
-                <span aria-hidden className="absolute top-3 right-3 rounded-full bg-black/65 px-2 text-white">&nearr;</span>
               </a>
             </div>
           </Popover.Popup>

@@ -12,7 +12,7 @@ export function Chip({ children }: { children: ReactNode }) {
 export function ChipRow({ items, label = "Built with" }: { items: string[]; label?: string }) {
   if (items.length === 0) return null;
   return (
-    <ul aria-label={label} className="flex flex-wrap gap-2">
+    <ul aria-label={label} className="flex flex-wrap justify-center gap-2">
       {items.map((item) => (
         <li key={item}>
           <Chip>{item}</Chip>

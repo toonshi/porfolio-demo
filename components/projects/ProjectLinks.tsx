@@ -14,7 +14,7 @@ export function ProjectLinks({ project, primary = false, className = "" }: { pro
   if (!live && !showRepo) return null;
 
   return (
-    <ul aria-label={`${title} links`} className={clsx("flex flex-wrap gap-2", className)}>
+    <ul aria-label={`${title} links`} className={clsx("flex flex-wrap justify-center gap-2", className)}>
       {live ? (
         <li>
           <Button

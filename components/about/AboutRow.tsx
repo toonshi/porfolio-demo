@@ -10,7 +10,7 @@ export function AboutRow({ story, photoLeft }: { story: AboutStory; photoLeft: b
         <h3 id={headingId} className="order-1 mb-5 font-serif italic text-ink t-title md:order-none md:mb-5 md:text-[2rem] md:leading-[1.15]">
           {story.heading}
         </h3>
-        <div className="order-3 max-w-[60ch] space-y-4 text-ink-muted t-body md:order-none">
+        <div className="order-3 mx-auto max-w-[60ch] space-y-4 text-ink-muted t-body md:order-none">
           {story.body.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -24,7 +24,7 @@ export function AboutRow({ story, photoLeft }: { story: AboutStory; photoLeft: b
             fill
             sizes="(min-width: 960px) 440px, (min-width: 768px) 45vw, 100vw"
             className="object-cover"
-            style={{ objectPosition: story.image.focus ?? "50% 50%" }}
+            style={{ objectPosition: story.image.focus, transformOrigin: story.image.focus, scale: story.image.zoom }}
           />
         </div>
       </figure>

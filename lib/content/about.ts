@@ -11,7 +11,7 @@ export const about: AboutStory[] = [
       "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tech For Nonprofits and Natively AI. Writing at Techrift, Blockwisely and DITA.",
       "Leadership and teaching with ICPHub Kenya and GDG Cooperative University. Donec ullamcorper nulla non metus auctor fringilla.",
     ],
-    image: { src: "/about/suited-portrait.png", alt: "Mike outdoors in a suit and tie, facing the camera", width: 546, height: 970, focus: "50% 55%" },
+    image: { src: "/about/suited-portrait.png", alt: "Mike outdoors in a suit and tie, facing the camera", width: 546, height: 970, focus: "50% 35%", zoom: 1.25 },
     placeholder: true,
   },
   {
