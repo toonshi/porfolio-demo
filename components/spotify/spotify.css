@@ -40,68 +40,6 @@
   pointer-events: none;
 }
 
-/*
-  The morph (driven from SpotifyPill.tsx by setting width and height).
-  Vaul's curve: a gentle start and a soft landing, 320ms open, 260ms close.
-*/
-@property --tint-mix {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 0%;
-}
-.spotify-card {
-  /* Spotify: background from the artwork colour, else Spotify's #191414. */
-  --glass-tint: color-mix(in oklab, var(--pill-cover, #191414) var(--tint-mix), #191414);
-  width: var(--morph-pill-w, 20rem);
-  height: var(--pill-h);
-  max-width: calc(100vw - 2rem);
-  transition:
-    border-radius 320ms var(--curve-sheet),
-    width 320ms var(--curve-sheet),
-    height 320ms var(--curve-sheet),
-    --tint-mix 320ms var(--curve-sheet);
-}
-.spotify-card[data-morph="open"] {
-  --tint-mix: 16%;
-  border-radius: 4px;
-}
-.spotify-card[data-morph="closing"] {
-  transition-duration: 260ms;
-}
-
-/* Inside the surface: the pill's row gives way to the card's content. */
-.spotify-card-row {
-  transform-origin: top center;
-  transition:
-    opacity 140ms ease,
-    scale 220ms var(--curve-sheet);
-}
-.spotify-card[data-morph="open"] .spotify-card-row {
-  opacity: 0;
-  scale: 0.95;
-}
-.spotify-card[data-morph="closing"] .spotify-card-row {
-  transition-delay: 55ms;
-}
-/* Reveal the artwork only after the surrounding surface finishes expanding. */
-.spotify-card-body {
-  visibility: hidden;
-}
-.spotify-card[data-morph="open"] .spotify-card-body {
-  visibility: visible;
-  transition: visibility 0s 320ms;
-}
-html[data-motion="paused"] :is(.spotify-card, .spotify-card-row, .spotify-card-body) {
-  transition: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .spotify-pill :is(.spotify-card, .spotify-card-row, .spotify-card-body),
-  .spotify-card[data-morph="open"] .spotify-card-body {
-    transition: none;
-  }
-}
-
-
 /* Ticker: two copies, translated by one copy's width, loop seamlessly. */
 .spotify-ticker[data-moving] {
   mask-image: linear-gradient(90deg, transparent, #000 0.625rem, #000 calc(100% - 1.25rem), transparent);
@@ -142,8 +80,4 @@ html[data-motion="paused"] :is(.spotify-card, .spotify-card-row, .spotify-card-b
 html[data-motion="paused"] .spotify-ticker-track,
 html[data-motion="paused"] .spotify-skeleton {
   animation: none;
-}
-
-@media (min-width: 1024px) {
-  .spotify-card[data-morph="open"] { border-radius: 8px; }
 }

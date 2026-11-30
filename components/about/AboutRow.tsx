@@ -7,7 +7,7 @@ export function AboutRow({ story, photoLeft }: { story: AboutStory; photoLeft: b
   return (
     <article aria-labelledby={headingId} className="flex flex-col md:grid md:grid-cols-2 md:items-center md:gap-x-6 lg:gap-x-10">
       <div className={clsx("contents md:row-start-1 md:flex md:flex-col", photoLeft ? "md:col-start-2" : "md:col-start-1")}>
-        <h3 id={headingId} className="order-1 mb-5 font-serif italic text-ink t-title md:order-none md:mb-5 md:text-[2rem] md:leading-[1.15]">
+        <h3 id={headingId} className="order-1 mb-5 font-serif text-ink t-title md:order-none md:mb-5 md:text-[2rem] md:leading-[1.15]">
           {story.heading}
         </h3>
         <div className="order-3 mx-auto max-w-[60ch] space-y-4 text-ink-muted t-body md:order-none">

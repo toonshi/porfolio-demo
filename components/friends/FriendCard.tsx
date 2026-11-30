@@ -36,7 +36,7 @@ function Portrait({ name, photo }: { name: string; photo?: string }) {
       aria-hidden
       className="@container flex aspect-square w-full items-center justify-center rounded-media bg-chip select-none max-sm:size-14 max-sm:rounded-thumb"
     >
-      <span className="font-serif text-[34cqi] leading-none tracking-[-0.02em] text-ink-muted italic">
+      <span className="font-serif text-[34cqi] leading-none tracking-[-0.02em] text-ink-muted">
         {initials(name)}
       </span>
     </div>
@@ -57,7 +57,7 @@ export function FriendCard({ testimonial, headingId }: { testimonial: Testimonia
         <figcaption className="flex flex-col gap-1">
           <span
             id={headingId}
-            className="font-serif text-[1.375rem] leading-[1.2] tracking-[-0.008em] text-balance text-ink italic"
+            className="font-serif text-[1.375rem] leading-[1.2] tracking-[-0.008em] text-balance text-ink"
           >
             {name}
           </span>

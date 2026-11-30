@@ -10,7 +10,7 @@ export function ProjectFeature({ project }: { project: Project }) {
     <article aria-labelledby={titleId} className="mx-auto w-full max-w-[1040px] rounded-card bg-raised p-2">
       <Reel id={project.slug} title={project.title} reel={project.reel} priority className="aspect-video" />
       <div className="mx-auto max-w-[72ch] px-4 py-5 sm:px-8 sm:py-6">
-        <h3 id={titleId} className="t-title font-serif italic text-ink">{project.title}</h3>
+        <h3 id={titleId} className="t-title font-serif text-ink">{project.title}</h3>
         <div className="mt-3"><ChipRow items={project.tech} /></div>
         <p className="t-body mt-4 text-ink-muted">{project.description}</p>
         <ProjectLinks project={project} primary className="mt-5" />

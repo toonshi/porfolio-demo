@@ -118,7 +118,7 @@ export function EmailButton({ email, copy }: { email: string; copy: typeof email
             onClick={(e) => e.currentTarget.select()}
             // Inline so the global :focus-visible radius cannot square off the pill.
             style={{ borderRadius: "var(--radius-pill)" }}
-            className="h-12 w-full rounded-pill bg-chip px-5 text-center font-serif text-[1.0625rem] text-ink"
+            className="h-12 w-full rounded-pill bg-chip px-5 text-center font-sans text-[1.0625rem] text-ink"
           />
           <a
             href={`mailto:${email}`}

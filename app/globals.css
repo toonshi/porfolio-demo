@@ -25,9 +25,9 @@
   --color-accent-soft: var(--ink-faint);
   --color-on-accent: var(--paper);
 
-  --font-serif: var(--font-lora), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-lora), "Iowan Old Style", Georgia, serif;
-  --font-display: var(--font-lora), Georgia, serif;
+  --font-serif: var(--font-corben), Georgia, serif;
+  --font-sans: var(--font-work-sans), Arial, sans-serif;
+  --font-display: var(--font-quicksand), Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --radius-media: 8px;
@@ -85,7 +85,7 @@ body {
   background-color: var(--paper);
   background-image: radial-gradient(ellipse 75% 40rem at 50% 0, rgb(228 217 198 / 0.045), transparent);
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-work-sans), Arial, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -116,7 +116,7 @@ a {
   text-decoration-thickness: 1px;
 }
 
-/* Type scale. Italic is applied with the `italic` utility on headings. */
+/* Responsive type scale. */
 @utility t-display {
   font-size: clamp(2.25rem, 1.25rem + 3.25vw, 4.25rem);
   line-height: 1.02;

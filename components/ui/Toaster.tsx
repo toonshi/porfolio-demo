@@ -13,7 +13,7 @@ export function Toaster() {
       offset={24}
       mobileOffset={16}
       // Sonner sets a system font on its container (unlayered, so utilities can't win); use the page's Lora.
-      style={{ fontFamily: "var(--font-lora), Georgia, serif" }}
+      style={{ fontFamily: "var(--font-work-sans), Arial, sans-serif" }}
       toastOptions={{ unstyled: true, classNames: { toast: "flex w-full justify-center" } }}
     />
   );

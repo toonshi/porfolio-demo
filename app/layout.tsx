@@ -1,14 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Lora } from "next/font/google";
+import { Corben, Quicksand, Work_Sans } from "next/font/google";
 import "./globals.css";
 
-const lora = Lora({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-lora",
-  display: "swap",
-});
+const quicksand = Quicksand({ subsets: ["latin"], variable: "--font-quicksand", display: "swap" });
+const corben = Corben({ subsets: ["latin"], weight: "400", variable: "--font-corben", display: "swap" });
+const workSans = Work_Sans({ subsets: ["latin"], variable: "--font-work-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Mike Agoya",
@@ -22,7 +18,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={lora.variable}>
+    <html lang="en" className={`${quicksand.variable} ${corben.variable} ${workSans.variable}`}>
       <body>{children}</body>
     </html>
   );

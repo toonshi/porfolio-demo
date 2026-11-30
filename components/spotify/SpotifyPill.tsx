@@ -1,11 +1,11 @@
 "use client";
 
 import "./spotify.css";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useRef, useState } from "react";
 import { Popover } from "@base-ui/react/popover";
 import { Music2 } from "lucide-react";
 import type { NowPlaying, Track } from "@/lib/content/types";
-import { useCoverColour, useNowPlaying, useStillMotion } from "./hooks";
+import { useNowPlaying, useStillMotion } from "./hooks";
 import { Ticker } from "./Ticker";
 
 // COPY PENDING: Mike has not decided the empty and error copy (PRD, Spotify).
@@ -101,104 +101,6 @@ function Cover({ track, decorative = false }: { track: Track; decorative?: boole
   );
 }
 
-/**
- * Playing needs no label: the cover and title already say it. Only a past
- * track says something, and it says when. (Screen readers get both states in
- * words via the card's description.)
- */
-/*
-  The morph. One surface really changes size: the card (Base UI's popup) sits
-  over the pill at the pill's exact width and height, then its width and height
-  transition to the card's (Vaul's curve, see spotify.css), so its border,
-  highlight and shadow travel with the shape. The card's content is laid out at
-  its final size from the start and only fades and settles in. Everything is a
-  CSS transition, so a change of mind mid-way simply reverses. Closing runs in
-  reverse; when it lands, the real pill reappears and the card unmounts in the
-  same frame.
-*/
-const CLOSE_MS = 260; // matches the closing transition in spotify.css
-
-function prefersReducedMotion() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-type MorphRefs = {
-  popup: RefObject<HTMLDivElement | null>;
-  trigger: RefObject<HTMLButtonElement | null>;
-  body: RefObject<HTMLDivElement | null>;
-  actions: RefObject<Popover.Root.Actions | null>;
-  open: RefObject<boolean>;
-};
-
-function sizes(el: HTMLElement, r: MorphRefs) {
-  const trigger = r.trigger.current;
-  const body = r.body.current;
-  const pill = { w: trigger?.offsetWidth ?? 320, h: trigger?.offsetHeight ?? 44 };
-  el.style.setProperty("--morph-pill-w", `${pill.w}px`);
-  return { pill, card: { w: body?.offsetWidth ?? pill.w, h: body?.offsetHeight ?? pill.h } };
-}
-
-function setSize(el: HTMLElement, size: { w: number; h: number }) {
-  el.style.width = `${size.w}px`;
-  el.style.height = `${size.h}px`;
-}
-
-function morphOpen(el: HTMLElement, r: MorphRefs) {
-  // Cover the pill on this frame; the card starts as an exact copy of it.
-  if (r.trigger.current) r.trigger.current.style.opacity = "0";
-  const { pill, card } = sizes(el, r);
-  if (!el.dataset.morph) {
-    // Fresh mount: place it at the pill's size without a transition, then let it grow.
-    el.style.transition = "none";
-    setSize(el, pill);
-    void el.offsetWidth;
-    el.style.transition = "";
-  }
-  el.dataset.morph = "open";
-  setSize(el, card);
-}
-
-/** The popup's ref. Base UI merges refs and re-attaches on renders, so only a real element counts. */
-function attachPopup(el: HTMLDivElement | null, r: MorphRefs) {
-  if (!el) return;
-  r.popup.current = el;
-  if (r.open.current && el.dataset.morph !== "open") morphOpen(el, r);
-}
-
-function morphClose(el: HTMLElement, r: MorphRefs) {
-  el.dataset.morph = "closing";
-  const finish = () => {
-    if (el.dataset.morph !== "closing" || r.open.current) return; // reopened mid-way
-    if (r.trigger.current) r.trigger.current.style.opacity = "";
-    delete el.dataset.morph;
-    if (r.popup.current === el) r.popup.current = null;
-    r.actions.current?.unmount();
-  };
-  if (prefersReducedMotion() || document.documentElement.dataset.motion === "paused") {
-    // Next frame: Base UI has entered its closing phase by then and accepts the unmount.
-    requestAnimationFrame(finish);
-    return;
-  }
-  setSize(el, sizes(el, r).pill);
-  // Finish when the shrink actually lands; the timer only covers a missed transitionend.
-  const onEnd = (e: TransitionEvent) => {
-    if (e.target !== el || e.propertyName !== "height") return;
-    el.removeEventListener("transitionend", onEnd);
-    finish();
-  };
-  el.addEventListener("transitionend", onEnd);
-  window.setTimeout(() => {
-    el.removeEventListener("transitionend", onEnd);
-    finish();
-  }, CLOSE_MS + 200);
-}
-
-/**
- * The pill is a Base UI Popover trigger; the card is the popover's popup.
- * Base UI owns hover (with delays), tap to toggle (a first tap only opens, it
- * never navigates), tap outside, Escape, focus return and the ARIA wiring;
- * this component owns the morph.
- */
 function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number }) {
   const { track } = data;
   const [open, setOpen] = useState(false);
@@ -209,36 +111,6 @@ function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number
   // Closing from inside the card returns focus to the pill; that return must not reopen it.
   const returningFocus = useRef(false);
   const still = useStillMotion();
-  const cover = useCoverColour(track.albumArt || undefined);
-
-  const actionsRef = useRef<Popover.Root.Actions | null>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const popupRef = useRef<HTMLDivElement | null>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  // Mirrors `open` for the portal ref callback, which runs before effects would sync it.
-  const openRef = useRef(false);
-  const changeOpen = (next: boolean) => {
-    openRef.current = next;
-    setOpen(next);
-  };
-
-  const refs = useMemo<MorphRefs>(
-    () => ({ popup: popupRef, trigger: triggerRef, body: bodyRef, actions: actionsRef, open: openRef }),
-    [],
-  );
-
-  // Stable, so React attaches it once per mount (a new function each render would
-  // detach and reattach it, re-running the morph). The popup mounts inside a
-  // portal; start the morph the moment it is attached.
-  const popupCallback = useCallback((el: HTMLDivElement | null) => attachPopup(el, refs), [refs]);
-
-  useEffect(() => {
-    const el = popupRef.current;
-    if (!el) return;
-    if (open && el.dataset.morph === "closing") morphOpen(el, refs);
-    else if (!open && el.dataset.morph !== "closing") morphClose(el, refs);
-  }, [open, refs]);
-
   const when = data.status === "recent" ? relativeTime(data.playedAt, checkedAt || Date.parse(data.playedAt)) : "";
   const label =
     data.status === "playing"
@@ -248,21 +120,16 @@ function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number
   return (
     <Popover.Root
       open={open}
-      actionsRef={actionsRef}
-      onOpenChange={(next, details) => {
+      onOpenChange={(next) => {
         if (!next) {
           openedByFocus.current = false;
           returningFocus.current = !!document.activeElement?.closest(".spotify-card");
-          // Keep the card mounted while it shrinks back into the pill; the morph
-          // unmounts it (at once under reduced motion).
-          details.preventUnmountOnClose();
         }
-        changeOpen(next);
+        setOpen(next);
       }}
     >
       <div className="spotify-pill relative z-30 h-(--pill-h) w-(--pill-w)">
         <Popover.Trigger
-          ref={triggerRef}
           openOnHover
           delay={HOVER_OPEN_MS}
           closeDelay={HOVER_CLOSE_MS}
@@ -274,7 +141,7 @@ function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number
             }
             if (open || !e.currentTarget.matches(":focus-visible")) return;
             openedByFocus.current = true;
-            changeOpen(true);
+            setOpen(true);
           }}
           className="spotify-trigger spotify-glass relative flex h-(--pill-h) w-full cursor-pointer items-center gap-2.5 rounded-(--pill-r) pr-5 pl-3.5 text-left select-none focus-visible:rounded-(--pill-r)"
         >
@@ -295,38 +162,17 @@ function ListeningPill({ data, checkedAt }: { data: Listening; checkedAt: number
         <Popover.Positioner
           side="bottom"
           align="center"
-          sideOffset={({ anchor }) => -anchor.height}
-          collisionAvoidance={{ side: "none", align: "shift" }}
-          collisionPadding={16}
-          className="spotify-pill z-40 w-(--pill-w-open)"
+          sideOffset={8}
+          collisionPadding={12}
+          className="z-40 w-[min(11rem,calc(100vw-2rem))]"
         >
-          <Popover.Popup
-            ref={popupCallback}
-            initialFocus={() => !openedByFocus.current}
-            className="spotify-card spotify-glass relative mx-auto overflow-hidden rounded-(--pill-r) outline-none"
-            style={cover ? ({ "--pill-cover": cover } as CSSProperties) : undefined}
-          >
-            {/* The pill's own row, so the card's first frame matches the pill exactly. */}
-            <div
-              aria-hidden
-              className="spotify-card-row pointer-events-none absolute top-0 left-1/2 flex h-(--pill-h) w-(--morph-pill-w,var(--pill-w)) -translate-x-1/2 items-center gap-2.5 pr-5 pl-3.5"
-            >
-              <Mark />
-              <span className="min-w-0 flex-1 truncate text-[0.9375rem] leading-[1.4] text-ink">
-                {track.title}
-                <span className="px-1.5 text-ink-faint">·</span>
-                <span className="text-ink-muted">{track.artists}</span>
-              </span>
-            </div>
-
-            {/* Laid out at the card's final width from the first frame; the box grows to reveal it. */}
-            <div ref={bodyRef} className="spotify-card-body absolute top-0 left-1/2 flex w-(--pill-w-open) -translate-x-1/2 flex-col">
+          <Popover.Popup aria-label={label} initialFocus={() => !openedByFocus.current}
+            className="spotify-card rounded-[4px] bg-[#191414] shadow-xl outline-none lg:rounded-[8px]">
               <a href={track.url} target="_blank" rel="noopener noreferrer"
                 aria-label={label + ". Listen on Spotify (opens in a new tab)"}
                 className="block focus-visible:outline-offset-[-3px]">
                 <Cover track={track} decorative />
               </a>
-            </div>
           </Popover.Popup>
         </Popover.Positioner>
       </Popover.Portal>
