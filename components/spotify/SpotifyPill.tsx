@@ -116,7 +116,7 @@ function Cover({ track, decorative = false }: { track: Track; decorative?: boole
   reverse; when it lands, the real pill reappears and the card unmounts in the
   same frame.
 */
-const CLOSE_MS = 400; // matches the closing transition in spotify.css
+const CLOSE_MS = 260; // matches the closing transition in spotify.css
 
 function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -174,7 +174,7 @@ function morphClose(el: HTMLElement, r: MorphRefs) {
     if (r.popup.current === el) r.popup.current = null;
     r.actions.current?.unmount();
   };
-  if (prefersReducedMotion()) {
+  if (prefersReducedMotion() || document.documentElement.dataset.motion === "paused") {
     // Next frame: Base UI has entered its closing phase by then and accepts the unmount.
     requestAnimationFrame(finish);
     return;

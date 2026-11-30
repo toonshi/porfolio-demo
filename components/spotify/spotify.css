@@ -42,7 +42,7 @@
 
 /*
   The morph (driven from SpotifyPill.tsx by setting width and height).
-  Vaul's curve: a gentle start and a soft landing, 500ms open, 400ms close.
+  Vaul's curve: a gentle start and a soft landing, 320ms open, 260ms close.
 */
 @property --tint-mix {
   syntax: "<percentage>";
@@ -56,31 +56,32 @@
   height: var(--pill-h);
   max-width: calc(100vw - 2rem);
   transition:
-    width 500ms var(--curve-sheet),
-    height 500ms var(--curve-sheet),
-    --tint-mix 500ms var(--curve-sheet);
+    border-radius 320ms var(--curve-sheet),
+    width 320ms var(--curve-sheet),
+    height 320ms var(--curve-sheet),
+    --tint-mix 320ms var(--curve-sheet);
 }
 .spotify-card[data-morph="open"] {
   --tint-mix: 16%;
   border-radius: 4px;
 }
 .spotify-card[data-morph="closing"] {
-  transition-duration: 400ms;
+  transition-duration: 260ms;
 }
 
 /* Inside the surface: the pill's row gives way to the card's content. */
 .spotify-card-row {
   transform-origin: top center;
   transition:
-    opacity 240ms ease,
-    scale 350ms var(--curve-sheet);
+    opacity 140ms ease,
+    scale 220ms var(--curve-sheet);
 }
 .spotify-card[data-morph="open"] .spotify-card-row {
   opacity: 0;
   scale: 0.95;
 }
 .spotify-card[data-morph="closing"] .spotify-card-row {
-  transition-delay: 120ms;
+  transition-delay: 55ms;
 }
 /* Reveal the artwork only after the surrounding surface finishes expanding. */
 .spotify-card-body {
@@ -88,9 +89,13 @@
 }
 .spotify-card[data-morph="open"] .spotify-card-body {
   visibility: visible;
-  transition: visibility 0s 500ms;
+  transition: visibility 0s 320ms;
+}
+html[data-motion="paused"] :is(.spotify-card, .spotify-card-row, .spotify-card-body) {
+  transition: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
+  .spotify-pill :is(.spotify-card, .spotify-card-row, .spotify-card-body),
   .spotify-card[data-morph="open"] .spotify-card-body {
     transition: none;
   }
